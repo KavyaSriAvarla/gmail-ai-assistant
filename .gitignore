@@ -1,0 +1,9 @@
+venv/
+.env
+credentials.json
+web_credentials.json
+token.json
+__pycache__/
+*.pyc
+emails.json
+eval_cases.json
