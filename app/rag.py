@@ -39,15 +39,10 @@ QUESTION: {question}
 
     last_error = None
     for model in MODELS:
-        for attempt in range(2):
-            try:
-                response = gemini.models.generate_content(model=model, contents=prompt)
-                return response.text, chunks
-            except Exception as e:
-                last_error = e
-                print(f"(model {model} failed: {str(e)[:100]})")
-                if "503" in str(e) and attempt == 0:
-                    time.sleep(5)  # busy server: wait and retry once
-                    continue
-                break
+        try:
+            response = gemini.models.generate_content(model=model, contents=prompt)
+            return response.text, chunks
+        except Exception as e:
+            last_error = e
+            print(f"(model {model} failed: {str(e)[:100]})")
     raise last_error
